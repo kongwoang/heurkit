@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "heurkit"
+version = "0.1.0"
+description = "MVP heuristic optimization framework with shared runtime and domain kernels"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{name = "heurkit contributors"}]
+dependencies = [
+  "numpy>=1.26",
+  "matplotlib>=3.8",
+  "typer>=0.12",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+heurkit = "heurkit.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["heurkit*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
